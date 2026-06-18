@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>โรงพยาบาลสวนสราญรมย์</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <style>
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background: #f4f7fb;
+            color: #16375f;
+        }
+        .navbar {
+            font-weight: 600;
+        }
+        .navbar-brand {
+            letter-spacing: 0.02em;
+        }
+        .hero-section {
+            background: linear-gradient(135deg, rgba(13, 110, 253, 0.08), rgba(255, 255, 255, 0));
+        }
+        .hero-section .btn-primary {
+            background: linear-gradient(135deg, #0d6efd 0%, #4f8bff 100%);
+            border: none;
+        }
+        .section-subtitle {
+            display: inline-block;
+            font-size: 0.85rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #0d6efd;
+            margin-bottom: 0.75rem;
+        }
+        .section-title {
+            position: relative;
+            display: inline-block;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -0.65rem;
+            width: 3.5rem;
+            height: 0.35rem;
+            border-radius: 999px;
+            background: rgba(13, 110, 253, 0.25);
+        }
+        .card {
+            border: none;
+        }
+        .service-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 18px;
+            font-size: 1.25rem;
+            box-shadow: 0 10px 25px rgba(13, 110, 253, 0.08);
+        }
+        .service-card {
+            transition: transform .3s ease, box-shadow .3s ease;
+        }
+        .service-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 40px rgba(13, 110, 253, 0.12);
+        }
+        .table thead th {
+            border-bottom: 2px solid #dee2e6;
+        }
+        .btn-outline-primary {
+            border-color: #0d6efd;
+            color: #0d6efd;
+        }
+        .btn-outline-primary:hover {
+            background-color: rgba(13, 110, 253, 0.08);
+        }
+        .accessibility-toolbar {
+            position: fixed;
+            right: 1rem;
+            bottom: 1rem;
+            z-index: 1050;
+            display: grid;
+            gap: 0.75rem;
+        }
+        .accessibility-toolbar button {
+            width: 3.5rem;
+            height: 3.5rem;
+            border-radius: 1rem;
+            border: none;
+            background: #ffffff;
+            color: #16375f;
+            box-shadow: 0 12px 24px rgba(22, 55, 95, 0.12);
+            font-size: 1.15rem;
+            cursor: pointer;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+        .accessibility-toolbar button:hover,
+        .accessibility-toolbar button:focus-visible {
+            transform: translateY(-2px);
+            background-color: #f1f6ff;
+            outline: 2px solid #0d6efd;
+            outline-offset: 3px;
+        }
+        .accessibility-toolbar button span {
+            display: block;
+            font-size: 0.75rem;
+            margin-top: 0.15rem;
+            line-height: 1.1;
+        }
+        .text-large {
+            font-size: 1.1rem;
+        }
+        .high-contrast {
+            background: #0f1f3d;
+            color: #f8fbff;
+        }
+        .high-contrast a,
+        .high-contrast .navbar,
+        .high-contrast .card,
+        .high-contrast .btn,
+        .high-contrast .table {
+            color: #f8fbff;
+        }
+        .high-contrast .bg-white,
+        .high-contrast .bg-light,
+        .high-contrast .card,
+        .high-contrast .table-responsive,
+        .high-contrast .btn-outline-primary {
+            background: #1d2f55 !important;
+            border-color: #f8fbff !important;
+        }
+        .high-contrast .table thead th {
+            color: #f8fbff;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">โรงพยาบาลสวนสราญรมย์</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#home">หน้าหลัก</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#services">บริการ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#schedule">ตารางตรวจ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#appointment">บันทึกนัด</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">ติดต่อเรา</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header id="home" class="hero-section py-5">
+        <div class="container">
+            <div class="row align-items-center gy-4">
+                <div class="col-lg-6 order-lg-1">
+                    <img src="1.png" class="img-fluid rounded shadow" alt="Hospital hero">
+                </div>
+                <div class="col-lg-6 order-lg-2">
+                    <p class="section-subtitle">โรงพยาบาลสวนสราญรมย์</p>
+                    <h1 class="display-5 fw-bold">มุ่งมั่นดูแลสุขภาพ ด้วยหัวใจแห่งความสุข</h1>
+                    <p class="lead text-muted">เราพร้อมให้บริการทางการแพทย์ครบวงจร ด้วยความใส่ใจ รวดเร็ว และอบอุ่นเสมือนหนึ่งครอบครัว.</p>
+                    <div class="d-flex flex-column flex-sm-row gap-2 mt-4">
+                        <a href="#appointment" class="btn btn-primary btn-lg">จองนัดแพทย์</a>
+                        <a href="#contact" class="btn btn-outline-primary btn-lg">ติดต่อเรา</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="services" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="badge bg-primary mb-2">บริการของเรา</span>
+                <h2 class="fw-bold">บริการทางการแพทย์ที่คุณวางใจได้</h2>
+                <p class="text-muted">บริการครอบคลุมทั้งตรวจทั่วไป, ศัลยกรรม และการดูแลสุขภาพอย่างต่อเนื่อง.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-12 col-md-4">
+                    <div class="card h-100 shadow-sm service-card">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center gap-3 mb-4">
+                                <div class="service-icon bg-primary text-white d-flex align-items-center justify-content-center">+</div>
+                                <h5 class="card-title mb-0">ตรวจรักษา</h5>
+                            </div>
+                            <p class="card-text text-muted">ทีมแพทย์และพยาบาลพร้อมให้บริการตรวจวินิจฉัยรักษาแบบครบวงจร.</p>
+                            <a href="#appointment" class="stretched-link text-decoration-none">อ่านเพิ่มเติม</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-4">
+                    <div class="card h-100 shadow-sm service-card">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center gap-3 mb-4">
+                                <div class="service-icon bg-success text-white d-flex align-items-center justify-content-center">✓</div>
+                                <h5 class="card-title mb-0">การตรวจสุขภาพ</h5>
+                            </div>
+                            <p class="card-text text-muted">โปรแกรมตรวจสุขภาพประจำปีและการติดตามผลอย่างมืออาชีพ.</p>
+                            <a href="#schedule" class="stretched-link text-decoration-none">อ่านเพิ่มเติม</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-4">
+                    <div class="card h-100 shadow-sm service-card">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center gap-3 mb-4">
+                                <div class="service-icon bg-warning text-white d-flex align-items-center justify-content-center">✦</div>
+                                <h5 class="card-title mb-0">ทันตกรรม</h5>
+                            </div>
+                            <p class="card-text text-muted">บริการทันตกรรมครบวงจร ตั้งแต่คำปรึกษาไปจนถึงรักษาจริง.</p>
+                            <a href="#contact" class="stretched-link text-decoration-none">อ่านเพิ่มเติม</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="schedule" class="py-5 bg-white">
+        <div class="container">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-start mb-4 gap-3">
+                <div>
+                    <h2 class="fw-bold">ตารางตรวจแพทย์</h2>
+                    <p class="text-muted">เลือกวันที่และแพทย์ที่ต้องการตรวจจากตารางต่อไปนี้.</p>
+                </div>
+                <a href="#appointment" class="btn btn-outline-primary">บันทึกนัดหมายทันที</a>
+            </div>
+            <div class="table-responsive shadow-sm rounded">
+                <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>วัน</th>
+                            <th>เวลา</th>
+                            <th>แพทย์</th>
+                            <th>แผนก</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>จันทร์</td>
+                            <td>09:00 - 12:00</td>
+                            <td>นพ. สมชาย</td>
+                            <td>อายุรกรรม</td>
+                        </tr>
+                        <tr>
+                            <td>อังคาร</td>
+                            <td>13:00 - 16:00</td>
+                            <td>น.สพ. พิมพ์ชนก</td>
+                            <td>เด็ก</td>
+                        </tr>
+                        <tr>
+                            <td>พุธ</td>
+                            <td>10:00 - 14:00</td>
+                            <td>นพ. สุรศักดิ์</td>
+                            <td>ศัลยกรรม</td>
+                        </tr>
+                        <tr>
+                            <td>พฤหัส</td>
+                            <td>08:30 - 12:30</td>
+                            <td>นพ. วรภพ</td>
+                            <td>หัวใจ</td>
+                        </tr>
+                        <tr>
+                            <td>ศุกร์</td>
+                            <td>14:00 - 18:00</td>
+                            <td>น.สพ. สุพรรณี</td>
+                            <td>ทันตกรรม</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section id="appointment" class="py-5 bg-light">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-12 col-lg-6">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body">
+                            <h3 class="fw-bold">บันทึกนัดหมาย</h3>
+                            <p class="text-muted">กรอกข้อมูลด้านล่างเพื่อขอจองเวลาแพทย์และทีมงานจะติดต่อกลับโดยเร็ว.</p>
+                            <form>
+                                <div class="mb-3">
+                                    <label for="patientName" class="form-label">ชื่อ-นามสกุล</label>
+                                    <input type="text" class="form-control" id="patientName" placeholder="กรอกชื่อ-นามสกุล">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="patientPhone" class="form-label">เบอร์โทรศัพท์</label>
+                                    <input type="tel" class="form-control" id="patientPhone" placeholder="08x-xxx-xxxx">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="department" class="form-label">แผนก</label>
+                                    <select class="form-select" id="department">
+                                        <option selected>เลือกแผนก</option>
+                                        <option value="internal">อายุรกรรม</option>
+                                        <option value="pediatric">เด็ก</option>
+                                        <option value="surgery">ศัลยกรรม</option>
+                                        <option value="dental">ทันตกรรม</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="appointmentDate" class="form-label">วันที่ต้องการ</label>
+                                    <input type="date" class="form-control" id="appointmentDate">
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100">ส่งคำขอนัดหมาย</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-6">
+                    <div class="card h-100 shadow-sm border-0">
+                        <div class="card-body">
+                            <div class="mb-4">
+                                <div class="badge bg-primary bg-opacity-10 text-primary rounded-pill py-2 px-3 mb-3">WHY CHOOSE US</div>
+                                <h3 class="fw-bold">ทำไมต้องเลือกเรา</h3>
+                                <p class="text-muted">โรงพยาบาลสวนสราญรมย์มุ่งหมายจะให้บริการด้วยความอบอุ่น ปลอดภัย และถูกต้องตามมาตรฐานสากล.</p>
+                            </div>
+                            <div class="row g-3">
+                                <div class="col-12">
+                                    <div class="d-flex gap-3 p-3 rounded-4 bg-light border border-1 border-secondary-subtle">
+                                        <div class="flex-shrink-0 d-flex align-items-center justify-content-center rounded-circle bg-primary text-white" style="width:50px; height:50px;">✓</div>
+                                        <div>
+                                            <h5 class="mb-1">ทีมแพทย์ผู้เชี่ยวชาญ</h5>
+                                            <p class="text-muted mb-0">ทีมแพทย์เฉพาะทางและบุคลากรมืออาชีพพร้อมดูแลทุกคนเป็นรายบุคคล.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="d-flex gap-3 p-3 rounded-4 bg-light border border-1 border-secondary-subtle">
+                                        <div class="flex-shrink-0 d-flex align-items-center justify-content-center rounded-circle bg-success text-white" style="width:50px; height:50px;">⚕</div>
+                                        <div>
+                                            <h5 class="mb-1">อุปกรณ์ทันสมัย</h5>
+                                            <p class="text-muted mb-0">มีเครื่องมือทางการแพทย์มาตรฐาน และระบบดูแลผู้ป่วยที่ทันสมัย.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="d-flex gap-3 p-3 rounded-4 bg-light border border-1 border-secondary-subtle">
+                                        <div class="flex-shrink-0 d-flex align-items-center justify-content-center rounded-circle bg-warning text-white" style="width:50px; height:50px;">❤️</div>
+                                        <div>
+                                            <h5 class="mb-1">บริการเป็นมิตร</h5>
+                                            <p class="text-muted mb-0">เราดูแลคุณด้วยความใส่ใจเหมือนคนในครอบครัว เพื่อความสบายใจของผู้รับบริการ.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-12 col-md-8 text-center">
+                    <h2 class="fw-bold">ติดต่อเรา</h2>
+                    <p class="text-muted">โรงพยาบาลสวนสราญรมย์ พร้อมดูแลสุขภาพคุณด้วยบริการอบอุ่นและมืออาชีพ.</p>
+                    <p class="mb-0"><strong>โทร:</strong> 02-456-7890 | <strong>อีเมล:</strong> contact@suan-saranyromhosp.go.th</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-4 bg-dark text-white">
+        <div class="container text-center small">
+            © 2026 โรงพยาบาลสวนสราญรมย์. All rights reserved.
+        </div>
+    </footer>
+
+    <div class="accessibility-toolbar" role="toolbar" aria-label="Accessibility toolbar">
+        <button id="accessibility-large-text" type="button" aria-pressed="false" aria-label="เพิ่มขนาดข้อความ">
+            A+<span>ใหญ่</span>
+        </button>
+        <button id="accessibility-small-text" type="button" aria-pressed="false" aria-label="ลดขนาดข้อความ">
+            A-<span>เล็ก</span>
+        </button>
+        <button id="accessibility-contrast" type="button" aria-pressed="false" aria-label="เปิดโหมดความคมชัดสูง">
+            🌓<span>คอนทราสต์</span>
+        </button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script>
+        const body = document.body;
+        const largeTextButton = document.getElementById('accessibility-large-text');
+        const smallTextButton = document.getElementById('accessibility-small-text');
+        const contrastButton = document.getElementById('accessibility-contrast');
+
+        largeTextButton.addEventListener('click', () => {
+            body.classList.add('text-large');
+            body.classList.remove('text-small');
+            largeTextButton.setAttribute('aria-pressed', 'true');
+            smallTextButton.setAttribute('aria-pressed', 'false');
+        });
+
+        smallTextButton.addEventListener('click', () => {
+            body.classList.remove('text-large');
+            smallTextButton.setAttribute('aria-pressed', 'true');
+            largeTextButton.setAttribute('aria-pressed', 'false');
+        });
+
+        contrastButton.addEventListener('click', () => {
+            const enabled = body.classList.toggle('high-contrast');
+            contrastButton.setAttribute('aria-pressed', enabled.toString());
+        });
+    </script>
+</body>
+</html>
